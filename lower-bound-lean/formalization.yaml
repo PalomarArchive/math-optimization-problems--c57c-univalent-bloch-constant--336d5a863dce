@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Lean Proof of a Lower Bound for the Univalent Bloch Constant"
+  description: >-
+    We prove in Lean that the univalent Bloch constant satisfies
+    B_u >= 1531 / 2500 = 0.6124 (and hence B_u > sqrt(3 / 8)). Adapting
+    Wikström's 2x2 Grunsky strategy, the proof combines area theorems,
+    bounded-image Grunsky and two-point Bieberbach-Eilenberg inequalities,
+    a sliding-disk connectedness argument near the extremal corner, and Q28
+    interval certificates using derivative enclosures across 49 modules
+    (9,301 leaves). Wikström's computer-assisted Arb bound of 0.619 is
+    stronger.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CV"
+  msc2020:
+    - "30C25"
+    - "30C55"
+    - "65G20"
+
+sources:
+  - title: "Optimization Constants in Mathematics: Constant 57c (Univalent Bloch constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/57c.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/57c.md"
+    relationship: "background"
+    note: "Defines C_57c = B_u and tracks reported bounds."
+  - title: "Bounds for the univalent Bloch-Landau constant"
+    authors:
+      - "Frank Wikström"
+    id: "arxiv:2610.34580"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.34580v2"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 1.2 of v1 (Theorem 1.2(a) of v2) proves B_u >= 0.612242 via
+      2x2 Grunsky inequalities and center formula (9); v2 Section 7.1 analyzes
+      the obstruction for center formula (9) near 0.61224277217, and Theorem
+      1.2(b) proves the stronger computer-assisted Arb bound B_u >= 0.619.
+  - title: "C57c verification packet (6123/10000)"
+    contributors:
+      - name: "Ricardo Pinho"
+        role: "research direction"
+    id: "https://github.com/rpinho/math-certificates/tree/5861cbdef47c16500a856ad1f1cfb1b0149b608e/c57c/round1"
+    type: "other"
+    location: "https://github.com/rpinho/math-certificates/tree/5861cbdef47c16500a856ad1f1cfb1b0149b608e/c57c/round1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed candidate certificate for 6123/10000 = 0.6123, pending review ([P2026])."
+  - title: "Univalent Functions"
+    authors:
+      - "Christian Pommerenke"
+    id: "isbn:3-525-40133-7"
+    type: "book"
+    location: "Vandenhoeck & Ruprecht, Göttingen (1975)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background on area estimates, Grunsky inequalities, and
+      Bieberbach-Eilenberg functions (Chapters 1 and 3, and Section 4.2).
+  - title: "Optimal centered forms"
+    authors:
+      - "Eckart Baumann"
+    id: "doi:10.1007/bf01934696"
+    type: "paper"
+    location: "BIT Numerical Mathematics 28 (1988), no. 1, 80-87"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "IntervalCore adapts Baumann's centered forms to Q28 arithmetic."
+
+status:
+  scope: >-
+    Solution.lean and its 59 transitively imported proof modules on Mathlib
+    v4.36.0. Challenge.lean contains one deliberate Comparator placeholder
+    excluded from sorry_count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "C57c.c57c_univalent_bloch_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical search generated the 9,301 interval leaves (scripts
+        not included). AI assistants developed and revised the Lean statements
+        and proofs.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.23981385"
+    relationship: "other"
+    note: >-
+      Supplementary Lean 4 formalization accompanying Wikström (2026,
+      arXiv:2610.34580v2, Theorem 1.1, B_u >= 0.592), which assumes Grunsky
+      and Fekete-Szegő coefficient inequalities as explicit hypotheses. The
+      present proof derives the required coefficient inequalities from area
+      estimates in Lean.
+
+fidelity:
+  divergences: >-
+    Functions are modeled as total maps F : C -> C with holomorphicity and
+    injectivity imposed on Metric.ball 0 1 and derivative normalization via
+    deriv F 0 = 1. HasSchlichtDisk quantifies over an open subset U of the
+    unit disk, which is equivalent for injective F to containing a disk in
+    F(D). The constant is defined as an ENNReal infimum converted via toReal,
+    justified by proving the infimum is finite (the identity map has Bloch
+    radius <= 1). For R <= 0, HasSchlichtDisk is trivially true (take U = empty
+    set; the ball is empty), while the theorem yields open disks for every
+    0 < R < 1531 / 2500.
+
+review:
+  status: "unreviewed"
+  notes: "No independent referee report is included."
+
+alignment:
+  namespace: "C57c"
+  statements:
+    - source: "teorth/optimizationproblems constant 57c (Univalent Bloch constant lower bound)"
+      lean: "C57c.c57c_univalent_bloch_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves 1531 / 2500 <= univalentBlochConst, sqrt(3 / 8) < univalentBlochConst,
+        and that F(D) contains an open disk of every radius 0 < R < 1531 / 2500
+        for every normalized univalent holomorphic F.
+    - source: "Discharging the 4D exterior, 5D auxiliary, and 6D sliding-disk covers"
+      lean: "C57c.c57c_univalent_bloch_lower_bound_proof"
+      module: "UnivalentBloch.MainProof"
+      status: "proved"
+      note: >-
+        UnivalentBloch.Cover combines the 49 certificate modules in Shards/ to
+        discharge the three covering hypotheses of SlidingDisk.
