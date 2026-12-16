@@ -1,6 +1,7 @@
 module
 
 public import UnivalentBloch.IntervalCore
+import UnivalentBloch.Shards.Slide19
 
 @[expose] public section
 

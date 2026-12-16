@@ -1,6 +1,7 @@
 module
 
 public import UnivalentBloch.IntervalCore
+import UnivalentBloch.Shards.Ext16
 
 @[expose] public section
 

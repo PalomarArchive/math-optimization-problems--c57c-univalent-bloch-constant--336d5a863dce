@@ -9,6 +9,10 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Basic.ENNReal.Real
+import UnivalentBloch.Shards.Ext09
+import UnivalentBloch.Shards.Ext04
+import UnivalentBloch.Shards.Ext07
+import UnivalentBloch.Shards.Ext05
 
 
 @[expose] public section
